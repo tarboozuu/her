@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        :root { --pink: #fce4ec; --hot-pink: #f06292; }
+        body { 
+            margin: 0; background-color: var(--pink); color: #333; font-family: sans-serif;
+            background-image: url('https://www.transparenttextures.com/patterns/pink-dust.png');
+        }
+        nav { 
+            background: rgba(255,255,255,0.7); padding: 10px; display: flex; 
+            overflow-x: auto; position: sticky; top: 0; z-index: 10; gap: 15px;
+        }
+        nav span { color: var(--hot-pink); font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .page { display: none; padding: 20px; text-align: center; min-height: 80vh; animation: fadeIn 0.5s; }
+        .active { display: block; }
+        @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+        .card { background: white; padding: 20px; border-radius: 15px; display: inline-block; max-width: 90%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .gift { font-size: 50px; cursor: pointer; }
+        .collage img { width: 100%; border-radius: 10px; margin-top: 10px; border: 5px solid #fff; }
+        .cert { border: 10px double var(--hot-pink); padding: 20px; background: #fff; }
+    </style>
+</head>
+<body>
+
+<nav id="navbar"></nav>
+
+<div id="page1" class="page active">
+    <h1>YAYAYAYAYAY MY KUCHU PUCHU</h1>
+    <h2>HERE IS YOUR GIFTTTTTTTTTTT</h2>
+    <div class="gift" onclick="showPage(2)">🎁 🎁 🎁</div>
+</div>
+
+<div id="page2" class="page">
+    <div class="card">
+        <h2 style="text-align:left; border-bottom: 2px solid #000;">home</h2>
+        <p style="text-align:left;"><i>noun</i></p>
+        <p style="text-align:left;">A place where you feel loved, safe, and happy. (A.K.A. You).</p>
+        <div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div>
+    </div>
+</div>
+
+<div id="page3" class="page">
+    <div class="card">
+        <h2 style="text-align:left; border-bottom: 2px solid #000;">soulmate</h2>
+        <p style="text-align:left;"><i>noun</i></p>
+        <p style="text-align:left;">Our missing piece; a connection of minds and an unconditional, effortless, never-ending love.</p>
+        <div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div>
+    </div>
+</div>
+
+<div id="page4" class="page"><div class="card"><h1>Our Memories</h1><div class="collage"><img src=https://i.postimg.cc/vZCTNtT0/vaishu1.jpg></div></div></div>
+<div id="page5" class="page"><div class="card"><h1>You're My Favorite</h1><div class="collage"><img src=https://i.postimg.cc/CLQxRsGy/Whats-App-Image-2026-02-01-at-3-50-53-PM.jpg></div></div></div>
+<div id="page6" class="page"><div class="card"><h1>Every Moment Counts</h1><div class="collage"><img src=https://i.postimg.cc/T3c0fhMv/vaishu3.jpg></div></div></div>
+<div id="page7" class="page"><div class="card"><h1>Sweetest Smile</h1><div class="collage"><img src=https://i.postimg.cc/j5BQZ7Nn/vaishu4.jpg></div></div></div>
+<div id="page8" class="page"><div class="card"><h1>My Whole Heart</h1><div class="collage"><img src=https://i.postimg.cc/sfSp315C/idk.jpg></div></div></div>
+<div id="page9" class="page"><div class="card"><h1>Better Together</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+<div id="page10" class="page"><div class="card"><h1>Forever To Go</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+<div id="page11" class="page"><div class="card"><h1>My Safe Place</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+<div id="page12" class="page"><div class="card"><h1>Always & Forever</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+<div id="page13" class="page"><div class="card"><h1>Thinking Of You</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+<div id="page14" class="page"><div class="card"><h1>The Best View</h1><div class="collage"><img src="YOUR_IMAGE_URL_HERE"></div></div></div>
+
+<div id="page15" class="page">
+    <div class="cert">
+        <h3>CERTIFICATE OF MY LOVE</h3>
+        <p>PRESENTED TO</p>
+        <h2 style="color: var(--hot-pink);">[HER NAME]</h2>
+        <p>For being the best girlfriend, my safe place, and my biggest smile.</p>
+        <p><strong>AWARDED WITH ALL MY LOYALTY</strong></p>
+    </div>
+</div>
+
+<script>
+    // Build the Nav bar
+    const nav = document.getElementById('navbar');
+    for(let i=1; i<=15; i++) {
+        let span = document.createElement('span');
+        span.innerText = 'Page ' + i;
+        span.onclick = () => showPage(i);
+        nav.appendChild(span);
+    }
+
+    function showPage(num) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + num).classList.add('active');
+        window.scrollTo(0,0);
+    }
+</script>
+</body>
+</html>
